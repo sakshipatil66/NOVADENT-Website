@@ -54,7 +54,6 @@ import "./styles/NovaAccessibilityAndFinish.css";
 import "./styles/NovaStorytellingChapterUpgrade.css";
 import "./styles/NovaPatientFAQ.css";
 
-import "./styles/NovaTypographyFinal.css";
 import "./styles/NovaResponsiveRefinements.css";
 
 // Load the final page-level fixes after the global responsive rules above.
@@ -66,6 +65,7 @@ import "./styles/NovaPremiumReferencePass.css";
 import "./styles/NovaMobileOverlayFix.css";
 import "./styles/NovaUnifiedPageTitles.css";
 import "./styles/NovaResponsiveFinalFixes.css";
+import "./styles/NovaTypographyFinal.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
