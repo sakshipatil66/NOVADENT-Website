@@ -16,6 +16,7 @@ import {
 import "./DoctorsPremium.css";
 import "./DoctorsResponsiveFinal.css";
 import observeElementsOnce from "../utils/observeElementsOnce";
+import { apiUrl, assetUrl } from "../config/api";
 
 const initialDoctors = [
   {
@@ -138,7 +139,7 @@ function DoctorImage({ doctor }) {
   const imagePath =
     doctor.image &&
     (doctor.image.startsWith("/") || doctor.image.startsWith("http"))
-      ? doctor.image
+      ? assetUrl(doctor.image)
       : `${import.meta.env.BASE_URL}images/doctors/${doctor.image}`;
 
   return (
@@ -166,7 +167,7 @@ export default function Doctors() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/doctors")
+    fetch(apiUrl("/api/public/doctors"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.doctors) && data.doctors.length > 0) {

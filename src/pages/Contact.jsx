@@ -1,6 +1,7 @@
 
 
 import { Link } from "react-router-dom";
+import { apiUrl } from "../config/api";
 
 import {
 
@@ -175,7 +176,7 @@ export default function Contact() {
 
 
     // Persist enquiry to NOVADENT Admin database without blocking WhatsApp handoff.
-    fetch("/api/public/contact", {
+    fetch(apiUrl("/api/public/contact"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

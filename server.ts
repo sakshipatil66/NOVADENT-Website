@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import express from "express";
-import { getDb } from "./server/db.ts";
+import { getAllowedCorsOrigins, getDb, getUploadsDir } from "./server/db.ts";
 import publicRouter, { handleCreateAppointment } from "./server/routes/public.ts";
 import adminRouter from "./server/routes/admin.ts";
 
@@ -17,10 +17,42 @@ async function startServer() {
   app.set("trust proxy", 1);
   app.disable("x-powered-by");
 
+  const allowedCorsOrigins = getAllowedCorsOrigins();
+  app.use((req, res, next) => {
+    const originHeader = String(req.headers.origin || "").trim();
+    const normalizedOrigin = originHeader.replace(/\/+$/, "");
+    const isAllowed =
+      Boolean(normalizedOrigin) && allowedCorsOrigins.includes(normalizedOrigin);
+
+    if (isAllowed) {
+      res.setHeader("Access-Control-Allow-Origin", normalizedOrigin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+      res.setHeader(
+        "Access-Control-Allow-Methods",
+        "GET,POST,PATCH,PUT,DELETE,OPTIONS"
+      );
+      res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Content-Type,Authorization,X-Requested-With"
+      );
+      res.setHeader("Access-Control-Max-Age", "86400");
+    }
+
+    if (req.method === "OPTIONS") {
+      if (isAllowed || !originHeader) {
+        return res.status(204).end();
+      }
+      return res.status(403).json({ error: "Origin not allowed." });
+    }
+
+    next();
+  });
+
   app.use(express.json({ limit: "5mb" }));
 
-  // Serve uploaded doctor/service photos from public/uploads
-  const uploadsDir = path.resolve(process.cwd(), "public", "uploads");
+  // Serve uploaded doctor/service photos from configurable storage directory
+  const uploadsDir = getUploadsDir();
   fs.mkdirSync(uploadsDir, { recursive: true });
   app.use("/uploads", express.static(uploadsDir));
 
@@ -33,6 +65,9 @@ async function startServer() {
   // Public & Protected Admin API routes
   app.use("/api", publicRouter);
   app.use("/api/admin", adminRouter);
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "API endpoint not found." });
+  });
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import("vite");

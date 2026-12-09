@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import "./ReviewsPremium.css";
 import observeElementsOnce from "../utils/observeElementsOnce";
+import { apiUrl } from "../config/api";
 
 const initialReviews = [
   {
@@ -99,7 +100,7 @@ export default function Reviews() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/reviews")
+    fetch(apiUrl("/api/public/reviews"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.reviews) && data.reviews.length > 0) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import observeElementsOnce from "../utils/observeElementsOnce";
+import { apiUrl, assetUrl } from "../config/api";
 
 import { Link } from "react-router-dom";
 
@@ -457,13 +458,14 @@ export default function Treatments() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/services")
+    fetch(apiUrl("/api/public/services"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.services)) {
           setTreatments(
             data.services.map((srv, idx) => ({
               ...srv,
+              image: assetUrl(srv.image),
               number: srv.number || String(idx + 1).padStart(2, "0"),
               imageAlt: srv.image_alt || srv.title,
               tags: Array.isArray(srv.tags) ? srv.tags : [],

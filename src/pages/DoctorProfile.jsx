@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, CheckCircle2, Stethoscope } from "lucide-react";
+import { apiUrl, assetUrl } from "../config/api";
 
 const initialTeam = [
   { name: "Dr. Rohan Mehta", role: "Lead Dental Surgeon", qualification: "Advanced Dental Care", experience: "12+ Years", image: "doctor-01.jpg", description: "Focused on comprehensive dental care, patient comfort, and personalised treatment planning.", specialties: ["General Dentistry", "Smile Care"] },
@@ -17,7 +18,7 @@ export default function DoctorProfile() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/doctors")
+    fetch(apiUrl("/api/public/doctors"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.doctors) && data.doctors.length > 0) {
@@ -40,7 +41,7 @@ export default function DoctorProfile() {
   const photoSrc =
     doctor.image &&
     (doctor.image.startsWith("/") || doctor.image.startsWith("http"))
-      ? doctor.image
+      ? assetUrl(doctor.image)
       : `${import.meta.env.BASE_URL}images/doctors/${doctor.image}`;
 
   return (

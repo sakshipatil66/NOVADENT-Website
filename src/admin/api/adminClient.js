@@ -1,3 +1,5 @@
+import { apiUrl } from "../../config/api";
+
 let memoryToken = "";
 
 export function setAuthToken(token) {
@@ -22,7 +24,7 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${memoryToken}`;
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     ...options,
     headers,
     credentials: "include",
@@ -52,7 +54,7 @@ export async function downloadCsv(path, filename) {
     headers.Authorization = `Bearer ${memoryToken}`;
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     headers,
     credentials: "include",
   });

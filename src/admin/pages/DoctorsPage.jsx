@@ -11,6 +11,7 @@ import {
   Upload,
 } from "lucide-react";
 import { apiRequest } from "../api/adminClient";
+import { assetUrl } from "../../config/api";
 import { useAdminAuth } from "../context/AdminAuthContext";
 import {
   ConfirmDialog,
@@ -52,7 +53,7 @@ export function resolveDoctorImage(image) {
     image.startsWith("http://") ||
     image.startsWith("https://")
   ) {
-    return image;
+    return assetUrl(image);
   }
   return `${import.meta.env.BASE_URL}images/doctors/${image}`;
 }

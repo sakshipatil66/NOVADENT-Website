@@ -228,6 +228,53 @@ export default async (req) => {
     );
   }
 
+  const backendBase = String(
+    process.env.BACKEND_API_URL || process.env.RENDER_API_URL || ""
+  )
+    .trim()
+    .replace(/\/+$/, "");
+
+  if (/^https?:\/\/[^/\s]+/i.test(backendBase)) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const rawBody = await req.text();
+      const upstream = await fetch(`${backendBase}/api/appointments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(req.headers.get("origin")
+            ? { Origin: req.headers.get("origin") }
+            : {}),
+        },
+        body: rawBody,
+        signal: controller.signal,
+      });
+      const text = await upstream.text();
+      return new Response(text, {
+        status: upstream.status,
+        headers: {
+          "Content-Type":
+            upstream.headers.get("content-type") ||
+            "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
+      });
+    } catch (err) {
+      console.error("Backend appointment forward failed:", err?.message || err);
+      return json(
+        {
+          success: false,
+          requestAccepted: false,
+          message: "Unable to reach the appointment server. Please try again later.",
+        },
+        502
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   let data;
 
   try {

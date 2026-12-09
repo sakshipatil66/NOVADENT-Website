@@ -12,6 +12,7 @@ import {
   Upload,
 } from "lucide-react";
 import { apiRequest } from "../api/adminClient";
+import { assetUrl } from "../../config/api";
 import { useAdminAuth } from "../context/AdminAuthContext";
 import {
   ConfirmDialog,
@@ -313,7 +314,7 @@ export default function ServicesPage() {
             <article className="ndEntityCard" key={srv.id}>
               <div className="ndEntityMedia">
                 <img
-                  src={srv.image || "/images/gallery/gallery-01.jpg"}
+                  src={assetUrl(srv.image || "/images/gallery/gallery-01.jpg")}
                   alt={srv.image_alt || srv.title}
                   loading="lazy"
                 />
@@ -405,7 +406,7 @@ export default function ServicesPage() {
               <div className="ndUploadRow">
                 <img
                   className="ndUploadThumb"
-                  src={form.image || "/images/gallery/gallery-01.jpg"}
+                  src={assetUrl(form.image || "/images/gallery/gallery-01.jpg")}
                   alt={form.image_alt || "Service preview"}
                 />
                 <div style={{ display: "grid", gap: "8px", flex: 1 }}>

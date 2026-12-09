@@ -6,3 +6,20 @@
 
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "APPOINTMENT_TO_EMAIL"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/proxy/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/uploads/*"
+  to = "/.netlify/functions/proxy/uploads/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

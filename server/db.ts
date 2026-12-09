@@ -4,8 +4,40 @@ import { DatabaseSync } from "node:sqlite";
 import { createClient } from "@supabase/supabase-js";
 import { hashPassword } from "./crypto.ts";
 
-const DATA_DIR = path.resolve(process.cwd(), ".novadent-data");
+const DATA_DIR = process.env.NOVADENT_DATA_DIR?.trim()
+  ? path.resolve(process.env.NOVADENT_DATA_DIR.trim())
+  : path.resolve(process.cwd(), ".novadent-data");
 const DB_PATH = path.join(DATA_DIR, "novadent.db");
+
+export function getUploadsDir(): string {
+  const customUploads = String(process.env.NOVADENT_UPLOADS_DIR || "").trim();
+  if (customUploads) {
+    return path.resolve(customUploads);
+  }
+  if (process.env.NOVADENT_DATA_DIR?.trim()) {
+    return path.join(DATA_DIR, "uploads");
+  }
+  return path.resolve(process.cwd(), "public", "uploads");
+}
+
+export function getAllowedCorsOrigins(): string[] {
+  const raw = [
+    process.env.CORS_ALLOWED_ORIGINS || "",
+    process.env.FRONTEND_URL || "",
+  ]
+    .filter(Boolean)
+    .join(",");
+
+  const origins = new Set<string>();
+  for (const item of raw.split(",")) {
+    const clean = item.trim().replace(/\/+$/, "");
+    if (!clean || clean === "*") continue;
+    if (/^https?:\/\/[^/\s]+$/i.test(clean)) {
+      origins.add(clean);
+    }
+  }
+  return Array.from(origins);
+}
 
 // Pre-hashed initial administrator credential (never stores plaintext in code)
 const INITIAL_ADMIN_EMAIL = "sakshibpatil66@gmail.com";

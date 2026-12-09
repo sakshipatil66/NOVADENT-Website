@@ -10,9 +10,11 @@ import {
 } from "../crypto.ts";
 import {
   createNotification,
+  getAllowedCorsOrigins,
   getClinicSettingsMap,
   getDb,
   getSupabaseClient,
+  getUploadsDir,
   slugify,
   upsertPatientFromAppointment,
 } from "../db.ts";
@@ -20,7 +22,6 @@ import { sendAppointmentStatusUpdateEmail } from "../email.ts";
 
 const COOKIE_NAME = "novadent_admin_session";
 const SESSION_TTL_HOURS = 12;
-const UPLOADS_ROOT = path.resolve(process.cwd(), "public", "uploads");
 
 interface AdminIdentity {
   id: number;
@@ -155,10 +156,14 @@ function requireAdmin(req: AdminRequest, res: Response, next: NextFunction) {
     const host = String(
       req.headers["x-forwarded-host"] || req.headers.host || ""
     );
+    const allowedOrigins = getAllowedCorsOrigins();
     let originMatches = false;
-    if (origin && host) {
+    if (origin) {
       try {
-        originMatches = new URL(origin).host === host;
+        const normalizedOrigin = origin.replace(/\/+$/, "");
+        originMatches =
+          (Boolean(host) && new URL(origin).host === host) ||
+          allowedOrigins.includes(normalizedOrigin);
       } catch {
         originMatches = false;
       }
@@ -1426,7 +1431,7 @@ router.post("/upload", (req: AdminRequest, res: Response) => {
     });
   }
 
-  const targetDir = path.resolve(UPLOADS_ROOT, folder);
+  const targetDir = path.resolve(getUploadsDir(), folder);
   fs.mkdirSync(targetDir, { recursive: true });
 
   const fileName = `${crypto.randomUUID()}.${ext}`;

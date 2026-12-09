@@ -12,6 +12,7 @@ import {
   Clock3,
 } from "lucide-react";
 import "./Appointment.css";
+import { apiUrl } from "../config/api";
 
 const services = [
   "General Dental Care",
@@ -109,7 +110,7 @@ export default function Appointment() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/services")
+    fetch(apiUrl("/api/public/services"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.services) && data.services.length > 0) {
@@ -118,7 +119,7 @@ export default function Appointment() {
         }
       })
       .catch(() => {});
-    fetch("/api/public/settings")
+    fetch(apiUrl("/api/public/settings"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.appointmentSlots) && data.appointmentSlots.length > 0) {
@@ -187,7 +188,7 @@ export default function Appointment() {
 
     try {
       const response = await fetch(
-        "/.netlify/functions/appointment",
+        apiUrl("/api/appointments"),
         {
           method: "POST",
           headers: {
@@ -254,7 +255,7 @@ export default function Appointment() {
 
       setSubmitError(
         error instanceof TypeError
-          ? "Unable to connect to the appointment server. Please run the site with Netlify Dev and try again."
+          ? "Unable to connect to the appointment server. Please try again in a moment."
           : error.message ||
               "Something went wrong. Please try again."
       );
