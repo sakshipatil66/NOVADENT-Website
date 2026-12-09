@@ -1,12 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import express from "express";
-import { createServer as createViteServer } from "vite";
 import { getDb } from "./server/db.ts";
 import publicRouter, { handleCreateAppointment } from "./server/routes/public.ts";
 import adminRouter from "./server/routes/admin.ts";
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 const IS_PROD = process.env.NODE_ENV === "production";
 
@@ -36,6 +35,7 @@ async function startServer() {
   app.use("/api/admin", adminRouter);
 
   if (!IS_PROD) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: "spa",

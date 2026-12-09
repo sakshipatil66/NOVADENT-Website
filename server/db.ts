@@ -66,6 +66,7 @@ export function getDb(): DatabaseSync {
       gender TEXT,
       address TEXT,
       notes TEXT,
+      is_test INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -121,6 +122,7 @@ export function getDb(): DatabaseSync {
       message TEXT,
       status TEXT NOT NULL DEFAULT 'Pending',
       source TEXT NOT NULL DEFAULT 'Website',
+      is_test INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now')),
       FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE SET NULL
@@ -136,6 +138,7 @@ export function getDb(): DatabaseSync {
       message TEXT NOT NULL,
       status TEXT NOT NULL DEFAULT 'New',
       admin_notes TEXT,
+      is_test INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -160,6 +163,7 @@ export function getDb(): DatabaseSync {
       reference_type TEXT,
       reference_id TEXT,
       is_read INTEGER NOT NULL DEFAULT 0,
+      is_test INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -170,9 +174,35 @@ export function getDb(): DatabaseSync {
     );
   `);
 
+  ensureIsTestColumns(db);
   seedInitialData(db);
   dbInstance = db;
   return db;
+}
+
+function ensureIsTestColumns(db: DatabaseSync) {
+  const tables = ["patients", "appointments", "contact_inquiries", "notifications"];
+  for (const table of tables) {
+    const cols = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+    if (!cols.some((c) => c.name === "is_test")) {
+      db.exec(`ALTER TABLE ${table} ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;`);
+    }
+  }
+}
+
+function getTodayInIndiaDate(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function offsetIsoDate(isoDate: string, deltaDays: number): string {
+  const d = new Date(`${isoDate}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
 }
 
 function seedInitialData(db: DatabaseSync) {
@@ -572,6 +602,477 @@ function seedInitialData(db: DatabaseSync) {
     for (const [k, v] of Object.entries(defaults)) {
       insertSetting.run(k, v);
     }
+  }
+
+  // 6. Seed demonstration patients, appointments, inquiries, and notifications when empty
+  const today = getTodayInIndiaDate();
+  const demoSeedFlag = db
+    .prepare("SELECT setting_value FROM clinic_settings WHERE setting_key = 'demoDataSeeded'")
+    .get() as { setting_value: string } | undefined;
+
+  if (!demoSeedFlag) {
+    const patientCount = (
+      db.prepare("SELECT COUNT(*) as count FROM patients").get() as { count: number }
+    ).count;
+    const appointmentCount = (
+      db.prepare("SELECT COUNT(*) as count FROM appointments").get() as { count: number }
+    ).count;
+    const inquiryCount = (
+      db.prepare("SELECT COUNT(*) as count FROM contact_inquiries").get() as { count: number }
+    ).count;
+    const notificationCount = (
+      db.prepare("SELECT COUNT(*) as count FROM notifications").get() as { count: number }
+    ).count;
+
+    if (patientCount === 0) {
+      const demoPatients = [
+        {
+          patient_code: "PT-1001",
+          name: "Sakshi Patil",
+          email: "sakshi.patil@example.com",
+          phone: "+919000010101",
+          date_of_birth: "1998-06-25",
+          gender: "Female",
+          address: "Kharadi, Pune, Maharashtra",
+          notes: "Routine preventive check-up patient; prefers morning slots.",
+          created_at: `${offsetIsoDate(today, -5)} 10:15:00`,
+        },
+        {
+          patient_code: "PT-1002",
+          name: "Swapnali Patil",
+          email: "swapnali.patil@example.com",
+          phone: "+919000010102",
+          date_of_birth: "1997-09-14",
+          gender: "Female",
+          address: "Viman Nagar, Pune, Maharashtra",
+          notes: "Interested in cosmetic shade maintenance and annual scaling.",
+          created_at: `${offsetIsoDate(today, -4)} 11:30:00`,
+        },
+        {
+          patient_code: "PT-1003",
+          name: "Akshata Chavan",
+          email: "akshata.chavan@example.com",
+          phone: "+919000010103",
+          date_of_birth: "1995-03-19",
+          gender: "Female",
+          address: "Wagholi, Pune, Maharashtra",
+          notes: "Evaluated for single-tooth implant; requested follow-up slot.",
+          created_at: `${offsetIsoDate(today, -3)} 14:20:00`,
+        },
+        {
+          patient_code: "PT-1004",
+          name: "Priya Kulkarni",
+          email: "priya.kulkarni@example.com",
+          phone: "+919000010104",
+          date_of_birth: "2001-11-08",
+          gender: "Female",
+          address: "Koregaon Park, Pune, Maharashtra",
+          notes: "Undergoing orthodontic alignment assessment.",
+          created_at: `${offsetIsoDate(today, -2)} 09:45:00`,
+        },
+        {
+          patient_code: "PT-1005",
+          name: "Riya Deshmukh",
+          email: "riya.deshmukh@example.com",
+          phone: "+919000010105",
+          date_of_birth: "1994-01-27",
+          gender: "Female",
+          address: "Hadapsar, Pune, Maharashtra",
+          notes: "Needs zirconia crown consultation for lower molar.",
+          created_at: `${offsetIsoDate(today, -1)} 16:10:00`,
+        },
+        {
+          patient_code: "PT-1006",
+          name: "Neha Joshi",
+          email: "neha.joshi@example.com",
+          phone: "+919000010106",
+          date_of_birth: "1996-08-03",
+          gender: "Female",
+          address: "Baner, Pune, Maharashtra",
+          notes: "Reported mild sensitivity; scheduled for endodontic evaluation.",
+          created_at: `${offsetIsoDate(today, -1)} 17:05:00`,
+        },
+        {
+          patient_code: "PT-1007",
+          name: "Aditi Sharma",
+          email: "aditi.sharma@example.com",
+          phone: "+919000010107",
+          date_of_birth: "1993-05-12",
+          gender: "Female",
+          address: "Kalyani Nagar, Pune, Maharashtra",
+          notes: "Preventive periodontal check-up and oral hygiene guidance.",
+          created_at: `${today} 09:20:00`,
+        },
+        {
+          patient_code: "PT-1008",
+          name: "Sneha Pawar",
+          email: "sneha.pawar@example.com",
+          phone: "+919000010108",
+          date_of_birth: "1999-12-21",
+          gender: "Female",
+          address: "Magarpatta City, Pune, Maharashtra",
+          notes: "First-time smile consultation for upcoming family event.",
+          created_at: `${today} 10:40:00`,
+        },
+      ];
+
+      const insertPt = db.prepare(`
+        INSERT INTO patients (
+          patient_code, name, email, phone, date_of_birth, gender,
+          address, notes, is_test, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+      `);
+      for (const p of demoPatients) {
+        insertPt.run(
+          p.patient_code,
+          p.name,
+          p.email,
+          p.phone,
+          p.date_of_birth,
+          p.gender,
+          p.address,
+          p.notes,
+          p.created_at,
+          p.created_at
+        );
+      }
+    }
+
+    if (appointmentCount === 0) {
+      const findPatientId = (email: string): number | null => {
+        const row = db
+          .prepare("SELECT id FROM patients WHERE LOWER(email) = ? LIMIT 1")
+          .get(email.toLowerCase()) as { id: number } | undefined;
+        return row ? row.id : null;
+      };
+
+      const demoAppointments = [
+        {
+          appointment_id: "NOVA-20261001",
+          name: "Sakshi Patil",
+          email: "sakshi.patil@example.com",
+          phone: "+919000010101",
+          service: "Dental Check-Up",
+          doctor: "Dr. Rohan Mehta",
+          appointment_date: offsetIsoDate(today, -4),
+          appointment_time: "10:00 AM",
+          message: "Routine annual dental examination and cleaning.",
+          status: "Completed",
+          source: "Website",
+          created_at: `${offsetIsoDate(today, -5)} 10:20:00`,
+        },
+        {
+          appointment_id: "NOVA-20261002",
+          name: "Swapnali Patil",
+          email: "swapnali.patil@example.com",
+          phone: "+919000010102",
+          service: "Teeth Whitening",
+          doctor: "Dr. Ananya Sharma",
+          appointment_date: offsetIsoDate(today, -2),
+          appointment_time: "11:00 AM",
+          message: "Looking for gentle in-clinic shade brightening.",
+          status: "Completed",
+          source: "Website",
+          created_at: `${offsetIsoDate(today, -4)} 11:35:00`,
+        },
+        {
+          appointment_id: "NOVA-20261003",
+          name: "Akshata Chavan",
+          email: "akshata.chavan@example.com",
+          phone: "+919000010103",
+          service: "Dental Implants",
+          doctor: "Dr. Arjun Kulkarni",
+          appointment_date: offsetIsoDate(today, -1),
+          appointment_time: "03:00 PM",
+          message: "Patient requested cancellation due to outstation travel.",
+          status: "Cancelled",
+          source: "Clinic Desk",
+          created_at: `${offsetIsoDate(today, -3)} 14:25:00`,
+        },
+        {
+          appointment_id: "NOVA-20261004",
+          name: "Priya Kulkarni",
+          email: "priya.kulkarni@example.com",
+          phone: "+919000010104",
+          service: "Orthodontics",
+          doctor: "Dr. Priya Deshmukh",
+          appointment_date: today,
+          appointment_time: "10:00 AM",
+          message: "Consultation for clear aligners and bite alignment.",
+          status: "Confirmed",
+          source: "Website",
+          created_at: `${offsetIsoDate(today, -2)} 09:50:00`,
+        },
+        {
+          appointment_id: "NOVA-20261005",
+          name: "Riya Deshmukh",
+          email: "riya.deshmukh@example.com",
+          phone: "+919000010105",
+          service: "Dental Crowns",
+          doctor: "Dr. Rohan Mehta",
+          appointment_date: today,
+          appointment_time: "04:00 PM",
+          message: "Need assessment for lower right molar crown replacement.",
+          status: "Pending",
+          source: "Website",
+          created_at: `${offsetIsoDate(today, -1)} 16:15:00`,
+        },
+        {
+          appointment_id: "NOVA-20261006",
+          name: "Neha Joshi",
+          email: "neha.joshi@example.com",
+          phone: "+919000010106",
+          service: "Root Canal Care",
+          doctor: "Dr. Aditya Joshi",
+          appointment_date: offsetIsoDate(today, 1),
+          appointment_time: "11:00 AM",
+          message: "Mild toothache on chewing; prefers morning appointment.",
+          status: "Confirmed",
+          source: "Website",
+          created_at: `${offsetIsoDate(today, -1)} 17:10:00`,
+        },
+        {
+          appointment_id: "NOVA-20261007",
+          name: "Aditi Sharma",
+          email: "aditi.sharma@example.com",
+          phone: "+919000010107",
+          service: "Gum Health Care",
+          doctor: "Dr. Neha Patil",
+          appointment_date: offsetIsoDate(today, 1),
+          appointment_time: "02:00 PM",
+          message: "Gum sensitivity and preventive periodontal scaling.",
+          status: "Pending",
+          source: "Website",
+          created_at: `${today} 09:25:00`,
+        },
+        {
+          appointment_id: "NOVA-20261008",
+          name: "Sneha Pawar",
+          email: "sneha.pawar@example.com",
+          phone: "+919000010108",
+          service: "Smile Consultation",
+          doctor: "Dr. Ananya Sharma",
+          appointment_date: offsetIsoDate(today, 3),
+          appointment_time: "05:00 PM",
+          message: "Discuss smile enhancement timeline and treatment options.",
+          status: "Confirmed",
+          source: "Clinic Desk",
+          created_at: `${today} 10:45:00`,
+        },
+      ];
+
+      const insertAppt = db.prepare(`
+        INSERT INTO appointments (
+          appointment_id, patient_id, patient_name, phone, email, service,
+          doctor, appointment_date, appointment_time, message, status, source,
+          is_test, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+      `);
+
+      for (const a of demoAppointments) {
+        insertAppt.run(
+          a.appointment_id,
+          findPatientId(a.email),
+          a.name,
+          a.phone,
+          a.email,
+          a.service,
+          a.doctor,
+          a.appointment_date,
+          a.appointment_time,
+          a.message,
+          a.status,
+          a.source,
+          a.created_at,
+          a.created_at
+        );
+      }
+    }
+
+    if (inquiryCount === 0) {
+      const demoInquiries = [
+        {
+          inquiry_code: "INQ-20261001",
+          name: "Aarav Malhotra",
+          email: "aarav.malhotra@example.com",
+          phone: "+919000020101",
+          subject: "Braces Consultation Pricing",
+          message:
+            "Hello, could you share the consultation fee and estimated duration for clear aligners or ceramic braces?",
+          status: "New",
+          admin_notes: null,
+          created_at: `${today} 09:10:00`,
+        },
+        {
+          inquiry_code: "INQ-20261002",
+          name: "Meera Nair",
+          email: "meera.nair@example.com",
+          phone: "+919000020102",
+          subject: "Sunday Appointment Availability",
+          message:
+            "Are afternoon or evening slots available this Sunday for a routine dental check-up and scaling?",
+          status: "Read",
+          admin_notes: "Reviewed Sunday 4:00 PM – 6:00 PM slot availability.",
+          created_at: `${offsetIsoDate(today, -1)} 15:40:00`,
+        },
+        {
+          inquiry_code: "INQ-20261003",
+          name: "Kabir Verma",
+          email: "kabir.verma@example.com",
+          phone: "+919000020103",
+          subject: "Dental Implant Recovery Timeline",
+          message:
+            "I had a molar extraction two months ago and would like to understand the healing timeline for a dental implant.",
+          status: "In Progress",
+          admin_notes: "Shared preliminary implant consultation checklist; follow-up call scheduled.",
+          created_at: `${offsetIsoDate(today, -2)} 13:15:00`,
+        },
+        {
+          inquiry_code: "INQ-20261004",
+          name: "Tanvi Gokhale",
+          email: "tanvi.gokhale@example.com",
+          phone: "+919000020104",
+          subject: "Teeth Whitening Sensitivity Query",
+          message:
+            "Do you offer gentle teeth whitening options suitable for patients with mild sensitivity to cold drinks?",
+          status: "Resolved",
+          admin_notes: "Explained desensitizing gel protocol and consultation process.",
+          created_at: `${offsetIsoDate(today, -3)} 11:25:00`,
+        },
+        {
+          inquiry_code: "INQ-20261005",
+          name: "Omkar Bhosale",
+          email: "omkar.bhosale@example.com",
+          phone: "+919000020105",
+          subject: "Clinic Parking & First Visit Prep",
+          message:
+            "Is visitor parking available near the Kharadi clinic, and should I bring my previous dental X-rays?",
+          status: "New",
+          admin_notes: null,
+          created_at: `${today} 10:05:00`,
+        },
+      ];
+
+      const insertInq = db.prepare(`
+        INSERT INTO contact_inquiries (
+          inquiry_code, name, email, phone, subject, message, status,
+          admin_notes, is_test, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+      `);
+      for (const inq of demoInquiries) {
+        insertInq.run(
+          inq.inquiry_code,
+          inq.name,
+          inq.email,
+          inq.phone,
+          inq.subject,
+          inq.message,
+          inq.status,
+          inq.admin_notes,
+          inq.created_at,
+          inq.created_at
+        );
+      }
+    }
+
+    if (notificationCount === 0) {
+      const demoNotifications = [
+        {
+          type: "status_update",
+          title: "Appointment cancelled",
+          message: `Akshata Chavan (NOVA-20261003) is now Cancelled · ${offsetIsoDate(today, -1)} 03:00 PM.`,
+          reference_type: "appointment",
+          reference_id: "NOVA-20261003",
+          is_read: 1,
+          created_at: `${offsetIsoDate(today, -2)} 16:45:00`,
+        },
+        {
+          type: "inquiry",
+          title: "Inquiry status updated",
+          message: "Kabir Verma (INQ-20261003) marked as In Progress.",
+          reference_type: "inquiry",
+          reference_id: "INQ-20261003",
+          is_read: 1,
+          created_at: `${offsetIsoDate(today, -1)} 14:30:00`,
+        },
+        {
+          type: "appointment",
+          title: "New appointment request",
+          message: `Riya Deshmukh requested Dental Crowns on ${today} at 04:00 PM.`,
+          reference_type: "appointment",
+          reference_id: "NOVA-20261005",
+          is_read: 0,
+          created_at: `${offsetIsoDate(today, -1)} 16:15:00`,
+        },
+        {
+          type: "status_update",
+          title: "Appointment confirmed",
+          message: `Priya Kulkarni (NOVA-20261004) is now Confirmed · ${today} 10:00 AM.`,
+          reference_type: "appointment",
+          reference_id: "NOVA-20261004",
+          is_read: 0,
+          created_at: `${offsetIsoDate(today, -1)} 18:00:00`,
+        },
+        {
+          type: "inquiry",
+          title: "New contact inquiry",
+          message: "Aarav Malhotra: Braces Consultation Pricing",
+          reference_type: "inquiry",
+          reference_id: "INQ-20261001",
+          is_read: 0,
+          created_at: `${today} 09:10:00`,
+        },
+        {
+          type: "appointment",
+          title: "New appointment request",
+          message: `Aditi Sharma requested Gum Health Care on ${offsetIsoDate(today, 1)} at 02:00 PM.`,
+          reference_type: "appointment",
+          reference_id: "NOVA-20261007",
+          is_read: 0,
+          created_at: `${today} 09:25:00`,
+        },
+        {
+          type: "inquiry",
+          title: "New contact inquiry",
+          message: "Omkar Bhosale: Clinic Parking & First Visit Prep",
+          reference_type: "inquiry",
+          reference_id: "INQ-20261005",
+          is_read: 0,
+          created_at: `${today} 10:05:00`,
+        },
+        {
+          type: "appointment",
+          title: "Appointment reminder",
+          message: `Upcoming visit for Neha Joshi (Root Canal Care with Dr. Aditya Joshi) on ${offsetIsoDate(today, 1)} at 11:00 AM.`,
+          reference_type: "appointment",
+          reference_id: "NOVA-20261006",
+          is_read: 0,
+          created_at: `${today} 10:30:00`,
+        },
+      ];
+
+      const insertNotif = db.prepare(`
+        INSERT INTO notifications (
+          type, title, message, reference_type, reference_id,
+          is_read, is_test, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, 1, ?)
+      `);
+      for (const n of demoNotifications) {
+        insertNotif.run(
+          n.type,
+          n.title,
+          n.message,
+          n.reference_type,
+          n.reference_id,
+          n.is_read,
+          n.created_at
+        );
+      }
+    }
+
+    db.prepare(
+      "INSERT OR IGNORE INTO clinic_settings (setting_key, setting_value) VALUES ('demoDataSeeded', 'true')"
+    ).run();
   }
 }
 

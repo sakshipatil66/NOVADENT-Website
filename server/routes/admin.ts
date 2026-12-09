@@ -1512,6 +1512,16 @@ router.patch("/inquiries/:id", (req: AdminRequest, res: Response) => {
      WHERE id = ?`
   ).run(nextStatus, adminNotes, id);
 
+  if (nextStatus !== existing.status) {
+    createNotification({
+      type: "inquiry",
+      title: "Inquiry status updated",
+      message: `${existing.name} (${existing.inquiry_code}) marked as ${nextStatus}.`,
+      referenceType: "inquiry",
+      referenceId: String(existing.inquiry_code),
+    });
+  }
+
   const updated = db
     .prepare("SELECT * FROM contact_inquiries WHERE id = ?")
     .get(id);
