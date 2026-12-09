@@ -6,4 +6,6 @@ dist/
 !.env.example
 .netlify/
 .vite/
+.novadent-data/
+public/uploads/
 npm-debug.log*

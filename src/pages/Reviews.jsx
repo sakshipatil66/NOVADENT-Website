@@ -13,7 +13,7 @@ import {
 import "./ReviewsPremium.css";
 import observeElementsOnce from "../utils/observeElementsOnce";
 
-const reviews = [
+const initialReviews = [
   {
     name: "Priya Sharma",
     treatment: "Smile Makeover",
@@ -91,22 +91,39 @@ function useScrollReveal() {
 }
 
 export default function Reviews() {
+  const [reviews, setReviews] = useState(initialReviews);
   const [activeReview, setActiveReview] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   useScrollReveal();
 
-  const currentReview = reviews[activeReview];
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/public/reviews")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.reviews) && data.reviews.length > 0) {
+          setReviews(data.reviews);
+          setActiveReview(0);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const currentReview = reviews[activeReview % Math.max(1, reviews.length)] || initialReviews[0];
 
   useEffect(() => {
-    if (isPaused) return undefined;
+    if (isPaused || reviews.length <= 1) return undefined;
 
     const timer = window.setInterval(() => {
       setActiveReview((current) => (current + 1) % reviews.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, reviews.length]);
 
   const showPrevious = () => {
     setActiveReview((current) =>

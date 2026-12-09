@@ -1,0 +1,2011 @@
+/* =========================================================
+   NOVADENT ADMIN PANEL DESIGN SYSTEM
+   Clean White & Deep Navy-Blue Healthcare SaaS
+========================================================= */
+
+#root .ndAdminRoot,
+#root .ndLoginPage {
+  --nd-navy: #0b2545;
+  --nd-navy-900: #071930;
+  --nd-navy-800: #102a43;
+  --nd-blue: #1d6fa5;
+  --nd-blue-hover: #155886;
+  --nd-blue-soft: #eff6fc;
+  --nd-bg: #f4f7fb;
+  --nd-surface: #ffffff;
+  --nd-surface-muted: #f8fafc;
+  --nd-border: #e2e8f0;
+  --nd-border-strong: #cbd5e1;
+  --nd-text: #0f172a;
+  --nd-text-secondary: #475569;
+  --nd-muted: #64748b;
+  --nd-success: #16a34a;
+  --nd-success-bg: #ecfdf3;
+  --nd-warning: #d97706;
+  --nd-warning-bg: #fffbeb;
+  --nd-danger: #dc2626;
+  --nd-danger-bg: #fef2f2;
+  --nd-radius: 12px;
+  --nd-radius-sm: 8px;
+  --nd-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(11, 37, 69, 0.04);
+
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--nd-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root .ndAdminRoot *,
+#root .ndAdminRoot *::before,
+#root .ndAdminRoot *::after,
+#root .ndLoginPage *,
+#root .ndLoginPage *::before,
+#root .ndLoginPage *::after {
+  box-sizing: border-box;
+}
+
+#root .ndAdminRoot h1,
+#root .ndAdminRoot h2,
+#root .ndAdminRoot h3,
+#root .ndAdminRoot h4,
+#root .ndLoginPage h1,
+#root .ndLoginPage h2,
+#root .ndLoginPage h3 {
+  font-family: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+#root .ndAdminRoot p,
+#root .ndLoginPage p {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+#root .ndAdminRoot button,
+#root .ndAdminRoot input,
+#root .ndAdminRoot select,
+#root .ndAdminRoot textarea,
+#root .ndLoginPage button,
+#root .ndLoginPage input {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#root .ndAdminRoot button:hover,
+#root .ndLoginPage button:hover {
+  transform: none;
+}
+
+#root .ndAdminRoot input:focus,
+#root .ndAdminRoot select:focus,
+#root .ndAdminRoot textarea:focus,
+#root .ndLoginPage input:focus {
+  transform: none;
+  border-color: var(--nd-blue) !important;
+  box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.14) !important;
+  outline: none;
+}
+
+.ndAdminRoot button:focus-visible,
+.ndAdminRoot input:focus-visible,
+.ndAdminRoot select:focus-visible,
+.ndAdminRoot textarea:focus-visible,
+.ndAdminRoot a:focus-visible,
+.ndLoginPage button:focus-visible,
+.ndLoginPage input:focus-visible,
+.ndLoginPage a:focus-visible {
+  outline: 2px solid var(--nd-blue);
+  outline-offset: 2px;
+}
+
+.ndTabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== LOGIN PAGE ==================== */
+
+.ndLoginPage {
+  min-height: 100vh;
+  background: var(--nd-bg);
+}
+
+.ndLoginSplit {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.05fr) minmax(360px, 1fr);
+  min-height: 100vh;
+}
+
+.ndLoginAside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 52px;
+  background: linear-gradient(155deg, #071930 0%, #0b2545 55%, #123b69 100%);
+  color: #ffffff;
+}
+
+.ndLoginBrand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ndBrandMark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--nd-blue);
+  color: #ffffff;
+}
+
+.ndBrandMark--lg {
+  width: 44px;
+  height: 44px;
+}
+
+.ndLoginBrand strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.ndLoginBrand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #93c5fd;
+}
+
+.ndLoginHeadline {
+  max-width: 480px;
+  margin: 40px 0;
+}
+
+.ndLoginEyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7dd3fc;
+}
+
+#root .ndLoginPage .ndLoginHeadline h1 {
+  font-size: clamp(28px, 3vw, 38px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+#root .ndLoginPage .ndLoginHeadline p {
+  margin: 18px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.ndLoginAssurances {
+  display: grid;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ndLoginAssurances > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.ndLoginAssurances svg {
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.ndLoginFormWrap {
+  display: grid;
+  place-items: center;
+  padding: 36px 24px;
+}
+
+.ndLoginCard {
+  width: min(100%, 440px);
+  padding: 36px;
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: 16px;
+  box-shadow: var(--nd-shadow);
+}
+
+.ndBackToSite {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 24px;
+  color: var(--nd-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.ndBackToSite:hover {
+  color: var(--nd-navy);
+}
+
+#root .ndLoginPage .ndLoginCardHeader h2 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--nd-navy);
+  letter-spacing: -0.02em;
+}
+
+.ndLoginCardHeader p {
+  margin: 6px 0 24px;
+  color: var(--nd-muted);
+  font-size: 14px;
+}
+
+.ndLoginForm {
+  display: grid;
+  gap: 18px;
+}
+
+.ndInputIconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ndInputIconWrap > svg {
+  position: absolute;
+  left: 13px;
+  z-index: 2;
+  color: var(--nd-muted);
+  pointer-events: none;
+}
+
+#root .ndLoginPage .ndField .ndInputIconWrap input,
+#root .ndAdminRoot .ndField .ndInputIconWrap input,
+.ndInputIconWrap input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 42px 10px 40px;
+  border: 1px solid var(--nd-border-strong);
+  border-radius: var(--nd-radius-sm);
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ndInputIconWrap input:focus {
+  outline: none;
+  border-color: var(--nd-blue);
+  box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.14);
+}
+
+.ndPasswordToggle {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nd-muted);
+  cursor: pointer;
+}
+
+.ndPasswordToggle:hover {
+  background: var(--nd-surface-muted);
+  color: var(--nd-navy);
+}
+
+.ndLoginSubmit {
+  margin-top: 6px;
+  min-height: 46px;
+  font-size: 14px;
+}
+
+/* ==================== WORKSPACE SHELL ==================== */
+
+.ndAdminRoot {
+  display: flex;
+  min-height: 100vh;
+  background: var(--nd-bg);
+}
+
+.ndSidebar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 264px;
+  flex: 0 0 264px;
+  height: 100vh;
+  padding: 18px 14px;
+  background: var(--nd-navy);
+  color: #e2e8f0;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1), flex-basis 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ndAdminRoot.is-collapsed .ndSidebar {
+  width: 78px;
+  flex-basis: 78px;
+  padding: 18px 12px;
+}
+
+.ndSidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 0 4px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ndBrandCopy {
+  min-width: 0;
+}
+
+.ndBrandCopy strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.ndBrandCopy span {
+  display: block;
+  font-size: 11px;
+  color: #93c5fd;
+}
+
+.ndSidebarCollapseBtn,
+.ndSidebarMobileClose {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.ndSidebarCollapseBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.ndSidebarMobileClose {
+  display: none;
+}
+
+.ndSidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#root .ndAdminRoot .ndSidebarNav .ndNavLink,
+#root .ndAdminRoot .ndSidebarFooter .ndNavLink {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 41px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#root .ndAdminRoot .ndSidebarNav .ndNavLink::before,
+#root .ndAdminRoot .ndSidebarNav .ndNavLink::after,
+#root .ndAdminRoot .ndSidebarFooter .ndNavLink::before,
+#root .ndAdminRoot .ndSidebarFooter .ndNavLink::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+#root .ndAdminRoot.is-collapsed .ndSidebarNav .ndNavLink,
+#root .ndAdminRoot.is-collapsed .ndSidebarFooter .ndNavLink {
+  justify-content: center;
+  padding: 10px;
+}
+
+#root .ndAdminRoot .ndSidebarNav .ndNavLink:hover,
+#root .ndAdminRoot .ndSidebarFooter .ndNavLink:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+#root .ndAdminRoot .ndSidebarNav .ndNavLink.is-active {
+  background: var(--nd-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ndNavLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ndNavCount {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ndSidebarFooter {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ndNavLink--subtle {
+  color: #94a3b8;
+}
+
+.ndNavLink--logout {
+  color: #fca5a5;
+}
+
+.ndNavLink--logout:hover {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fecaca;
+}
+
+.ndWorkspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== TOP BAR ==================== */
+
+.ndTopbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--nd-border);
+}
+
+.ndTopbarLeft,
+.ndTopbarRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ndTopbarBrandTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ndTopbarCrumb {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--nd-muted);
+}
+
+.ndTopbarPageTitle {
+  display: block;
+  font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--nd-navy);
+}
+
+.ndIconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--nd-border);
+  border-radius: 9px;
+  background: var(--nd-surface);
+  color: var(--nd-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ndIconBtn:hover {
+  background: var(--nd-blue-soft);
+  border-color: #bfdbfe;
+  color: var(--nd-navy);
+}
+
+#root .ndAdminRoot .ndTopbar .ndMobileMenuBtn {
+  display: none;
+}
+
+.ndBellBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--nd-danger);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ndDropdownWrap {
+  position: relative;
+}
+
+.ndProfileTrigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--nd-border);
+  border-radius: 10px;
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ndProfileTrigger:hover {
+  background: var(--nd-surface-muted);
+  border-color: var(--nd-border-strong);
+}
+
+.ndProfileAvatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--nd-navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ndProfileText {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.ndProfileText strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nd-navy);
+}
+
+.ndProfileText span {
+  display: block;
+  font-size: 11px;
+  color: var(--nd-muted);
+}
+
+.ndDropdownPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 280px;
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.ndDropdownPanel--notif {
+  width: 330px;
+}
+
+.ndDropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--nd-border);
+  font-size: 13px;
+  color: var(--nd-navy);
+}
+
+.ndTextAction {
+  border: 0;
+  background: transparent;
+  color: var(--nd-blue);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ndNotifPreviewList {
+  display: grid;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.ndNotifPreviewItem {
+  display: grid;
+  gap: 2px;
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  background: var(--nd-surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ndNotifPreviewItem.is-unread {
+  background: #f8fbff;
+}
+
+.ndNotifPreviewItem:hover {
+  background: var(--nd-surface-muted);
+}
+
+.ndNotifPreviewItem strong {
+  font-size: 12px;
+  color: var(--nd-navy);
+}
+
+.ndNotifPreviewItem span {
+  font-size: 12px;
+  color: var(--nd-text-secondary);
+}
+
+.ndNotifEmpty {
+  margin: 0;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nd-muted);
+}
+
+.ndProfileSummary {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--nd-border);
+}
+
+.ndProfileSummary strong {
+  display: block;
+  font-size: 13px;
+  color: var(--nd-navy);
+}
+
+.ndProfileSummary span {
+  display: block;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+.ndDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--nd-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ndDropdownItem:hover {
+  background: var(--nd-surface-muted);
+}
+
+.ndDropdownItem--danger {
+  color: var(--nd-danger);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+
+.ndMainContent {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 26px 28px 40px;
+}
+
+.ndPageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.ndPageHeader > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+#root .ndAdminRoot .ndPageHeader h1 {
+  font-size: clamp(22px, 2vw, 26px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--nd-navy);
+  letter-spacing: -0.02em;
+}
+
+.ndPageHeader p {
+  margin: 4px 0 0;
+  color: var(--nd-text-secondary);
+  font-size: 14px;
+}
+
+.ndHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==================== BUTTONS ==================== */
+
+.ndBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--nd-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ndBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ndBtn--sm {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.ndBtn--full {
+  width: 100%;
+}
+
+.ndBtn--primary {
+  background: var(--nd-navy);
+  border-color: var(--nd-navy);
+  color: #ffffff;
+}
+
+.ndBtn--primary:hover:not(:disabled) {
+  background: #133968;
+}
+
+.ndBtn--accent {
+  background: var(--nd-blue);
+  border-color: var(--nd-blue);
+  color: #ffffff;
+}
+
+.ndBtn--accent:hover:not(:disabled) {
+  background: var(--nd-blue-hover);
+}
+
+.ndBtn--secondary {
+  background: var(--nd-surface);
+  border-color: var(--nd-border-strong);
+  color: var(--nd-text);
+}
+
+.ndBtn--secondary:hover:not(:disabled) {
+  background: var(--nd-surface-muted);
+  border-color: #94a3b8;
+}
+
+.ndBtn--danger {
+  background: var(--nd-danger);
+  border-color: var(--nd-danger);
+  color: #ffffff;
+}
+
+.ndBtn--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.ndActionBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--nd-border);
+  border-radius: 7px;
+  background: var(--nd-surface);
+  color: var(--nd-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ndActionBtn:hover {
+  background: var(--nd-blue-soft);
+  border-color: #bfdbfe;
+  color: var(--nd-navy);
+}
+
+.ndActionBtn--danger:hover {
+  background: var(--nd-danger-bg);
+  border-color: #fecaca;
+  color: var(--nd-danger);
+}
+
+.ndActionRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==================== KPI GRID & CARDS ==================== */
+
+.ndKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ndKpiCard {
+  padding: 18px 18px 16px;
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  box-shadow: var(--nd-shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ndKpiCard:hover {
+  transform: translateY(-1px);
+  border-color: var(--nd-border-strong);
+}
+
+.ndKpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ndKpiTop > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nd-text-secondary);
+}
+
+.ndKpiIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--nd-blue-soft);
+  color: var(--nd-blue);
+}
+
+.ndKpiIcon--amber {
+  background: var(--nd-warning-bg);
+  color: var(--nd-warning);
+}
+
+.ndKpiIcon--green {
+  background: var(--nd-success-bg);
+  color: var(--nd-success);
+}
+
+.ndKpiIcon--red {
+  background: var(--nd-danger-bg);
+  color: var(--nd-danger);
+}
+
+.ndKpiValue {
+  display: block;
+  margin-top: 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--nd-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndKpiSub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+/* ==================== SURFACE PANELS & GRIDS ==================== */
+
+.ndPanel {
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  box-shadow: var(--nd-shadow);
+  overflow: hidden;
+}
+
+.ndPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--nd-border);
+  flex-wrap: wrap;
+}
+
+#root .ndAdminRoot .ndPanelHeader h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--nd-navy);
+}
+
+.ndPanelHeader p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+.ndPanelBody {
+  padding: 20px;
+}
+
+.ndTwoCol {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.ndTwoColEqual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* ==================== QUICK ACTIONS ==================== */
+
+.ndQuickActions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ndQuickActionBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  background: var(--nd-surface);
+  color: var(--nd-navy);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ndQuickActionBtn:hover {
+  border-color: var(--nd-blue);
+  background: #f8fbff;
+}
+
+.ndQuickActionBtn strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ndQuickActionBtn span {
+  display: block;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+/* ==================== CHARTS ==================== */
+
+.ndSegmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--nd-border);
+  border-radius: 8px;
+  background: var(--nd-surface-muted);
+}
+
+.ndSegmented button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nd-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ndSegmented button.is-active {
+  background: var(--nd-surface);
+  color: var(--nd-navy);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.ndTrendChart {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.ndTrendBars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 12px;
+  align-items: end;
+  height: 190px;
+}
+
+.ndTrendCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.ndTrendValue {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nd-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndTrendTrack {
+  flex: 1;
+  width: 100%;
+  max-width: 38px;
+  display: flex;
+  align-items: flex-end;
+  background: #f1f5f9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ndTrendBar {
+  width: 100%;
+  background: linear-gradient(180deg, #1d6fa5 0%, #0b2545 100%);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.25s ease, opacity 0.15s ease;
+}
+
+.ndTrendBar.is-zero {
+  background: #cbd5e1;
+}
+
+.ndTrendCol.is-hovered .ndTrendBar {
+  opacity: 0.88;
+}
+
+.ndTrendLabel {
+  font-size: 11px;
+  color: var(--nd-muted);
+  white-space: nowrap;
+}
+
+.ndDonutWrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ndDonutVisual {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  flex-shrink: 0;
+}
+
+.ndDonutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.ndDonutCenter strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--nd-navy);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ndDonutCenter span {
+  font-size: 11px;
+  color: var(--nd-muted);
+}
+
+.ndDonutLegend {
+  flex: 1;
+  min-width: 170px;
+  display: grid;
+  gap: 10px;
+}
+
+.ndLegendRow {
+  display: grid;
+  grid-template-columns: 10px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ndLegendSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.ndLegendName {
+  color: var(--nd-text-secondary);
+}
+
+.ndLegendCount {
+  color: var(--nd-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndLegendPct {
+  min-width: 34px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--nd-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndHBarList {
+  display: grid;
+  gap: 12px;
+}
+
+.ndHBarTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.ndHBarTop strong {
+  color: var(--nd-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndHBarTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.ndHBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--nd-blue);
+}
+
+.ndChartEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--nd-muted);
+  font-size: 13px;
+}
+
+/* ==================== TOOLBARS & TABLES ==================== */
+
+.ndToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--nd-border);
+  background: var(--nd-surface-muted);
+  flex-wrap: wrap;
+}
+
+.ndFilterGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.ndSearchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.ndSearchBox svg {
+  position: absolute;
+  left: 11px;
+  color: var(--nd-muted);
+  pointer-events: none;
+}
+
+.ndSearchBox input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 12px 7px 34px;
+  border: 1px solid var(--nd-border-strong);
+  border-radius: var(--nd-radius-sm);
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  font-size: 13px;
+}
+
+.ndSelect,
+.ndInput,
+.ndTextarea {
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--nd-border-strong);
+  border-radius: var(--nd-radius-sm);
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  font-size: 13px;
+}
+
+.ndTextarea {
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+}
+
+.ndTableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ndTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 760px;
+}
+
+.ndTable th {
+  padding: 11px 16px;
+  background: var(--nd-surface-muted);
+  border-bottom: 1px solid var(--nd-border);
+  color: var(--nd-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ndTable td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.ndTable tbody tr:hover {
+  background: #f8fbff;
+}
+
+.ndTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ndCellPrimary {
+  display: block;
+  font-weight: 600;
+  color: var(--nd-navy);
+}
+
+.ndCellSub {
+  display: block;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+.ndStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ndStatusBadge--pending,
+.ndStatusBadge--new {
+  background: var(--nd-warning-bg);
+  color: #b45309;
+}
+
+.ndStatusBadge--confirmed,
+.ndStatusBadge--read,
+.ndStatusBadge--in-progress {
+  background: var(--nd-blue-soft);
+  color: #155886;
+}
+
+.ndStatusBadge--completed,
+.ndStatusBadge--approved,
+.ndStatusBadge--resolved,
+.ndStatusBadge--active,
+.ndStatusBadge--published {
+  background: var(--nd-success-bg);
+  color: #15803d;
+}
+
+.ndStatusBadge--cancelled,
+.ndStatusBadge--rejected,
+.ndStatusBadge--inactive,
+.ndStatusBadge--draft {
+  background: var(--nd-danger-bg);
+  color: #b91c1c;
+}
+
+/* ==================== CATALOG CARDS (DOCTORS / SERVICES) ==================== */
+
+.ndCardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ndEntityCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  box-shadow: var(--nd-shadow);
+  overflow: hidden;
+}
+
+.ndEntityMedia {
+  position: relative;
+  height: 196px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.ndEntityMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.ndEntityBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+
+.ndEntityMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+.ndEntityBody h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nd-navy);
+}
+
+.ndEntityDesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--nd-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ndEntityDetails {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+  color: var(--nd-text-secondary);
+}
+
+.ndEntityActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* ==================== FORMS & MODALS ==================== */
+
+.ndFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ndField {
+  display: grid;
+  gap: 6px;
+}
+
+.ndField--full {
+  grid-column: 1 / -1;
+}
+
+.ndField label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nd-navy-800);
+}
+
+.ndField input:not(.ndInputWithIcon),
+.ndField select,
+.ndField textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--nd-border-strong);
+  border-radius: var(--nd-radius-sm);
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  font-size: 13px;
+}
+
+#root .ndLoginPage .ndField .ndInputIconWrap input,
+#root .ndAdminRoot .ndField .ndInputIconWrap input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 42px 10px 40px;
+}
+
+.ndField textarea {
+  min-height: 84px;
+}
+
+.ndModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(7, 25, 48, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+.ndModal {
+  width: min(100%, 600px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(7, 25, 48, 0.25);
+}
+
+.ndModal--sm {
+  width: min(100%, 440px);
+}
+
+.ndModal--lg {
+  width: min(100%, 760px);
+}
+
+.ndModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--nd-border);
+}
+
+.ndModalKicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--nd-blue);
+}
+
+#root .ndAdminRoot .ndModalHeader h2 {
+  margin-top: 2px;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--nd-navy);
+}
+
+.ndModalBody {
+  padding: 20px 22px;
+}
+
+.ndModalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--nd-border);
+}
+
+.ndDetailList {
+  display: grid;
+}
+
+.ndDetailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+.ndDetailRow:last-child {
+  border-bottom: 0;
+}
+
+.ndDetailRow span {
+  color: var(--nd-muted);
+}
+
+.ndDetailRow strong {
+  color: var(--nd-navy);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ndConfirmText {
+  margin: 0;
+  color: var(--nd-text-secondary);
+  font-size: 14px;
+}
+
+.ndAlert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--nd-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ndAlert--error {
+  background: var(--nd-danger-bg);
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.ndAlert--info {
+  background: var(--nd-blue-soft);
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+/* ==================== UPLOAD BOX ==================== */
+
+.ndUploadRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ndUploadThumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--nd-border);
+  background: var(--nd-surface-muted);
+}
+
+/* ==================== PAGINATION & STATES ==================== */
+
+.ndPagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--nd-border);
+  background: var(--nd-surface-muted);
+  flex-wrap: wrap;
+}
+
+.ndPaginationMeta,
+.ndPaginationPage {
+  font-size: 12px;
+  color: var(--nd-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ndPaginationControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ndEmptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.ndEmptyIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--nd-blue-soft);
+  color: var(--nd-blue);
+  margin-bottom: 12px;
+}
+
+.ndEmptyState h3 {
+  font-size: 16px;
+  color: var(--nd-navy);
+}
+
+.ndEmptyState p {
+  margin: 6px 0 0;
+  max-width: 380px;
+  font-size: 13px;
+  color: var(--nd-muted);
+}
+
+.ndEmptyAction {
+  margin-top: 16px;
+}
+
+/* ==================== SKELETONS ==================== */
+
+.ndSkeletonWrap {
+  padding: 16px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.ndSkeletonRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.ndSkeletonCell,
+.ndSkeletonLine {
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: ndShimmer 1.3s infinite linear;
+}
+
+.ndSkeletonLine--sm {
+  width: 55%;
+  height: 12px;
+}
+
+.ndSkeletonLine--lg {
+  width: 40%;
+  height: 28px;
+  margin-top: 12px;
+}
+
+.ndSkeletonLine--xs {
+  width: 70%;
+  height: 10px;
+  margin-top: 10px;
+}
+
+@keyframes ndShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ==================== TOASTS ==================== */
+
+.ndToastStack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: grid;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 40px));
+}
+
+.ndToast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--nd-navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 26px rgba(7, 25, 48, 0.24);
+}
+
+.ndToast--error {
+  background: #991b1b;
+}
+
+.ndToast--warning {
+  background: #92400e;
+}
+
+.ndToast button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ==================== NOTIFICATIONS & SETTINGS ==================== */
+
+.ndNotifFeed {
+  display: grid;
+}
+
+.ndNotifRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ndNotifRow.is-unread {
+  background: #f8fbff;
+}
+
+.ndNotifRow:last-child {
+  border-bottom: 0;
+}
+
+.ndSettingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ndToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ndToggleRow:last-child {
+  border-bottom: 0;
+}
+
+.ndToggleRow strong {
+  display: block;
+  font-size: 13px;
+  color: var(--nd-navy);
+}
+
+.ndToggleRow span {
+  display: block;
+  font-size: 12px;
+  color: var(--nd-muted);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+.ndSidebarOverlay {
+  display: none;
+}
+
+@media (max-width: 1280px) {
+  .ndKpiGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ndCardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ndQuickActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .ndTwoCol,
+  .ndTwoColEqual,
+  .ndSettingsGrid {
+    grid-template-columns: 1fr;
+  }
+  .ndLoginSplit {
+    grid-template-columns: 1fr;
+  }
+  .ndLoginAside {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ndSidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+  }
+  .ndSidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+  .ndSidebarOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    border: 0;
+    background: rgba(7, 25, 48, 0.45);
+  }
+  .ndSidebarCollapseBtn {
+    display: none;
+  }
+  .ndSidebarMobileClose,
+  #root .ndAdminRoot .ndTopbar .ndMobileMenuBtn {
+    display: grid;
+  }
+  .ndMainContent {
+    padding: 20px 16px 32px;
+  }
+  .ndTopbar {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ndKpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ndCardGrid,
+  .ndQuickActions,
+  .ndFormGrid {
+    grid-template-columns: 1fr;
+  }
+  .ndProfileText {
+    display: none;
+  }
+  .ndLoginCard {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndAdminRoot *,
+  .ndLoginPage * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

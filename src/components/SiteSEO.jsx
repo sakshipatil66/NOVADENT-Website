@@ -42,7 +42,7 @@ export default function SiteSEO() {
     ogDescription.content = meta.description;
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement("meta"); robots.name = "robots"; document.head.appendChild(robots); }
-    robots.content = basePath === "/admin/appointments" ? "noindex, nofollow" : "index, follow";
+    robots.content = basePath.startsWith("/admin") ? "noindex, nofollow" : "index, follow";
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
     // Do not publish localhost or preview-host canonical URLs. Set a verified production

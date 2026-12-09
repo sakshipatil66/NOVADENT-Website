@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   CalendarDays,
@@ -98,12 +98,38 @@ export default function Appointment() {
     service: initialService,
   }));
 
+  const [serviceOptions, setServiceOptions] = useState(services);
+  const [slotOptions, setSlotOptions] = useState(timeSlots);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [notificationStatus, setNotificationStatus] = useState(null);
 
   const today = getToday();
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/public/services")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.services) && data.services.length > 0) {
+          const dynamicTitles = data.services.map((s) => s.title).filter(Boolean);
+          setServiceOptions([...new Set([...services, ...dynamicTitles])]);
+        }
+      })
+      .catch(() => {});
+    fetch("/api/public/settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.appointmentSlots) && data.appointmentSlots.length > 0) {
+          setSlotOptions(data.appointmentSlots);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -508,7 +534,7 @@ export default function Appointment() {
                       >
                         <option value="">Select a service</option>
 
-                        {services.map((service) => (
+                        {serviceOptions.map((service) => (
                           <option key={service} value={service}>
                             {service}
                           </option>
@@ -548,7 +574,7 @@ export default function Appointment() {
                       >
                         <option value="">Select a time</option>
 
-                        {timeSlots.map((time) => (
+                        {slotOptions.map((time) => (
                           <option key={time} value={time}>
                             {time}
                           </option>

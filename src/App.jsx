@@ -13,7 +13,7 @@ import Gallery from "./pages/Gallery";
 import Reviews from "./pages/Reviews";
 import Appointment from "./pages/Appointment";
 import Contact from "./pages/Contact";
-import AdminDashboard from "./pages/AdminDashboard";
+import AdminRoutes from "./admin/AdminRoutes";
 import DoctorProfile from "./pages/DoctorProfile";
 import VoiceAssistant from "./components/VoiceAssistant";
 import RouteExperience from "./components/RouteExperience";
@@ -31,12 +31,7 @@ export default function App() {
   if (isAdminRoute) {
     return (
       <Routes>
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route
-          path="/admin/appointments"
-          element={<AdminDashboard />}
-        />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/admin/*" element={<AdminRoutes />} />
       </Routes>
     );
   }

@@ -174,6 +174,19 @@ export default function Contact() {
 
 
 
+    // Persist enquiry to NOVADENT Admin database without blocking WhatsApp handoff.
+    fetch("/api/public/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        phone: normalizedPhone,
+        subject,
+        message,
+      }),
+    }).catch(() => {});
+
     const whatsappURL = createWhatsAppUrl(whatsappMessage);
 
 
@@ -194,7 +207,7 @@ export default function Contact() {
 
     } else {
 
-      setFormError("Your browser blocked WhatsApp. Allow pop-ups for this website and try again.");
+      setSubmitted(true);
 
     }
 

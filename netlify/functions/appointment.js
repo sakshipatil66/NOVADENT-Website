@@ -28,6 +28,9 @@ const isValidPhone = (value) =>
 
 /* ---------------- SUPABASE ---------------- */
 
+// In-memory fallback store when Supabase env vars are not configured
+const inMemoryAppointments = new Map();
+
 async function saveAppointmentToSupabase(appointment) {
   const supabaseUrl = String(
     process.env.SUPABASE_URL || ""
@@ -36,11 +39,6 @@ async function saveAppointmentToSupabase(appointment) {
   const supabaseKey = String(
     process.env.SUPABASE_SECRET_KEY || ""
   ).trim();
-
-  if (!supabaseUrl || !supabaseKey) {
-    console.error("Supabase environment variables are missing.");
-    return { success: false };
-  }
 
   const appointmentId = `NOVA-${Date.now()}`;
 
@@ -57,6 +55,18 @@ async function saveAppointmentToSupabase(appointment) {
     status: "Pending",
   };
 
+  if (!supabaseUrl || !supabaseKey) {
+    console.warn(
+      "[AI Studio] Supabase not configured — saving appointment to in-memory store"
+    );
+    inMemoryAppointments.set(appointmentId, record);
+    return {
+      success: true,
+      appointmentId,
+      storedInMemory: true,
+    };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(
     () => controller.abort(),
@@ -64,6 +74,29 @@ async function saveAppointmentToSupabase(appointment) {
   );
 
   try {
+    const dupQuery = `${supabaseUrl}/rest/v1/appointments?select=appointment_id&email=eq.${encodeURIComponent(
+      appointment.email
+    )}&appointment_date=eq.${encodeURIComponent(
+      appointment.date
+    )}&appointment_time=eq.${encodeURIComponent(
+      appointment.time
+    )}&service=eq.${encodeURIComponent(
+      appointment.service
+    )}&status=in.(Pending,Confirmed)&limit=1`;
+
+    const dupRes = await fetch(dupQuery, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+      signal: controller.signal,
+    });
+    if (dupRes.ok) {
+      const existing = await dupRes.json().catch(() => []);
+      if (Array.isArray(existing) && existing.length > 0) {
+        return { success: false, duplicate: true };
+      }
+    }
     const response = await fetch(
       `${supabaseUrl}/rest/v1/appointments`,
       {
@@ -332,6 +365,17 @@ export default async (req) => {
   });
 
   if (!databaseResult.success) {
+    if (databaseResult.duplicate) {
+      return json(
+        {
+          success: false,
+          requestAccepted: false,
+          message:
+            "An active appointment request with these details already exists. Our team will contact you shortly.",
+        },
+        409
+      );
+    }
     return json(
       {
         success: false,

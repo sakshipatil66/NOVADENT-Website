@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -17,7 +17,7 @@ import "./DoctorsPremium.css";
 import "./DoctorsResponsiveFinal.css";
 import observeElementsOnce from "../utils/observeElementsOnce";
 
-const doctors = [
+const initialDoctors = [
   {
     name: "Dr. Rohan Mehta",
     role: "Lead Dental Surgeon",
@@ -135,7 +135,11 @@ const process = [
 ];
 
 function DoctorImage({ doctor }) {
-  const imagePath = `${import.meta.env.BASE_URL}images/doctors/${doctor.image}`;
+  const imagePath =
+    doctor.image &&
+    (doctor.image.startsWith("/") || doctor.image.startsWith("http"))
+      ? doctor.image
+      : `${import.meta.env.BASE_URL}images/doctors/${doctor.image}`;
 
   return (
     <div className="novaDoctorImage">
@@ -158,6 +162,22 @@ function DoctorImage({ doctor }) {
 }
 
 export default function Doctors() {
+  const [doctors, setDoctors] = useState(initialDoctors);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/public/doctors")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.doctors) && data.doctors.length > 0) {
+          setDoctors(data.doctors);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
  
 useEffect(() => {
   const page = document.querySelector(".novaDoctorsPage");
@@ -364,7 +384,9 @@ useEffect(() => {
 
                 <div className="novaDoctorCardBody">
                   <div className="novaDoctorCardMeta">
-                    <span>{doctor.number} / 06</span>
+                    <span>
+                      {doctor.number} / {String(doctors.length).padStart(2, "0")}
+                    </span>
                     <span>
                       <Award size={14} />
                       {doctor.experience}
@@ -381,14 +403,20 @@ useEffect(() => {
                   </p>
 
                   <div className="novaDoctorSpecialties">
-                    {doctor.specialties.map((specialty) => (
+                    {(doctor.specialties || []).map((specialty) => (
                       <span key={specialty}>{specialty}</span>
                     ))}
                   </div>
 
                   <div className="novaDoctorCardActions">
                     <Link
-                      to={`/doctors/${encodeURIComponent(doctor.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
+                      to={`/doctors/${encodeURIComponent(
+                        doctor.slug ||
+                          doctor.name
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]+/g, "-")
+                            .replace(/(^-|-$)/g, "")
+                      )}`}
                       className="novaDoctorProfileLink"
                       aria-label={`View profile of ${doctor.name}`}
                     >

@@ -405,6 +405,12 @@ export default function Footer() {
                 Terms
               </Link>
 
+              <span></span>
+
+              <Link to="/admin/login">
+                Admin
+              </Link>
+
             </div>
 
 

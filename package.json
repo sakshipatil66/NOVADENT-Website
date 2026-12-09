@@ -4,24 +4,24 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "tsx server.ts",
     "build": "vite build",
-    "preview": "vite preview",
-    "dev:netlify": "netlify dev"
+    "start": "node server.ts",
+    "preview": "NODE_ENV=production node server.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
+    "@types/express": "^5.0.6",
     "@vitejs/plugin-react": "latest",
+    "express": "^5.3.0",
     "lucide-react": "^1.65.0",
     "nodemailer": "^10.1.7",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
     "resend": "^6.32.0",
+    "tsx": "^4.23.15",
     "twilio": "^6.2.0",
     "vite": "latest"
-  },
-  "devDependencies": {
-    "netlify-cli": "^27.13.0"
   }
 }

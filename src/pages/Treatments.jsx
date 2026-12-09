@@ -55,7 +55,7 @@ import "./TreatmentsImageFix.css";
 import "./TreatmentExplorer.css";
 import "./TreatmentsResponsiveFinal.css";
 
-const treatments = [
+const initialTreatments = [
 
   {
 
@@ -439,18 +439,51 @@ function TreatmentBookingLink({ treatment, className, children }) {
 
 }
 
+function resolveServiceIcon(category = "", title = "") {
+  const c = `${category} ${title}`.toLowerCase();
+  if (c.includes("cosmetic") || c.includes("whitening") || c.includes("smile")) return Sparkles;
+  if (c.includes("implant") || c.includes("root")) return HeartPulse;
+  if (c.includes("align") || c.includes("orthodont") || c.includes("gum")) return ShieldCheck;
+  if (c.includes("crown")) return ClipboardCheck;
+  return Stethoscope;
+}
+
 export default function Treatments() {
 
+  const [treatments, setTreatments] = useState(initialTreatments);
   const [activeFAQ, setActiveFAQ] = useState(0);
   const [treatmentQuery, setTreatmentQuery] = useState("");
   const [treatmentCategory, setTreatmentCategory] = useState("ALL");
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/public/services")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.services)) {
+          setTreatments(
+            data.services.map((srv, idx) => ({
+              ...srv,
+              number: srv.number || String(idx + 1).padStart(2, "0"),
+              imageAlt: srv.image_alt || srv.title,
+              tags: Array.isArray(srv.tags) ? srv.tags : [],
+              icon: resolveServiceIcon(srv.category, srv.title),
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const treatmentCategories = ["ALL", "PREVENTIVE", "COSMETIC", "RESTORATIVE", "ALIGNMENT"];
   const visibleTreatments = treatments.filter((treatment) => {
     const query = treatmentQuery.trim().toLowerCase();
-    const haystack = [treatment.title, treatment.category, treatment.description, ...treatment.tags].join(" ").toLowerCase();
+    const haystack = [treatment.title, treatment.category, treatment.description, ...(treatment.tags || [])].join(" ").toLowerCase();
     const matchesQuery = !query || haystack.includes(query);
-    const category = treatment.category.toLowerCase();
+    const category = (treatment.category || "").toLowerCase();
     const matchesCategory = treatmentCategory === "ALL" ||
       (treatmentCategory === "PREVENTIVE" && (category.includes("preventive") || category.includes("gum"))) ||
       (treatmentCategory === "COSMETIC" && category.includes("cosmetic")) ||
