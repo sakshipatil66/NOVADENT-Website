@@ -1,4 +1,4 @@
-const PROXY_TIMEOUT_MS = 15000;
+const PROXY_TIMEOUT_MS = 25000;
 
 function getBackendBaseUrl() {
   const raw = String(
@@ -94,7 +94,7 @@ export default async (req) => {
 
   try {
     const method = String(req.method || "GET").toUpperCase();
-    const hasBody = method !== "GET" && method !== "HEAD";
+    const hasBody = method !== "GET" && method !== "HEAD" && method !== "OPTIONS";
     const bodyBuffer = hasBody ? await req.arrayBuffer() : undefined;
 
     const upstream = await fetch(targetUrl, {
